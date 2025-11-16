@@ -26,18 +26,15 @@ export default function PostCard(data_obj) {
           {(data_obj.data.data.title)}
         </Typography>
         <LazyLoadImage width="100%" height="auto" src={(data_obj.data.data.img_url)} />
-        <Typography sx={{ mb: 1.5 }} color="text.secondary">
-         {(data_obj.data.data.title)}
+        <Typography variant="body2">
+          Price: {(data_obj.data.price)}
+          <br />
+          Location: {Object.entries(data_obj.data.data.location).map(([key, value]) => `${key}: ${value}`).join(', ')}
         </Typography>
         <Typography variant="body2">
-         {(data_obj.data.price)}
+          Priority: {(data_obj.data.priority)}
           <br />
-          {JSON.stringify((data_obj.data.data.location))}
-        </Typography>
-        <Typography variant="body2">
-         {(data_obj.data.priority)}
-          <br />
-          {JSON.stringify((data_obj.data.data.time))}
+          Time: {new Date(data_obj.data.data.time.seconds * 1000).toLocaleString()}
         </Typography>
       </CardContent>
       <CardActions>
