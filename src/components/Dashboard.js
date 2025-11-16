@@ -21,7 +21,7 @@ export default function Dashboard() {
    if(loading){
     getdata();
    }
-  });
+  }, []);
 
   async function handleLogout() {
     setError("")
