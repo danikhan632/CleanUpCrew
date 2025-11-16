@@ -43,7 +43,23 @@ class CRUD_firestore {
         return this.state.data;
     }
     
+    async incrementLikes(postId) {
+        const postRef = firestore.collection("posts").doc("top_posts").collection("current").doc(postId);
 
+        try {
+            await firestore.runTransaction(async (transaction) => {
+                const postDoc = await transaction.get(postRef);
+                if (!postDoc.exists) {
+                    throw "Document does not exist!";
+                }
 
+                const newLikes = (postDoc.data().likes || 0) + 1;
+                transaction.update(postRef, { likes: newLikes });
+            });
+            console.log("Transaction successfully committed!");
+        } catch (error) {
+            console.log("Transaction failed: ", error);
+        }
+    }
 }
 export default CRUD_firestore;
