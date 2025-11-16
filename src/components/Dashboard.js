@@ -69,15 +69,15 @@ const add_Posts = async () => {
        {loading == true ? (
         <ReactLoading type="spin" color="#0000FF" height={100} width={50} />
        ) : (
-        data.map(dataIn => {
-          console.log(dataIn.data);
-          return (
-            <div>
-            <button onClick={add_Posts}>Add Data</button>
-            <div className={dataIn.key}><PostCard data={dataIn} /> </div>
-            </div>
-          )
-          })
+        <div>
+          <button onClick={add_Posts}>Add Data</button>
+          {data.map(dataIn => {
+            console.log(dataIn.data);
+            return (
+              <div key={dataIn.id}><PostCard data={dataIn} /> </div>
+            )
+          })}
+        </div>
        )}
     </>
   )
