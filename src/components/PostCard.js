@@ -16,7 +16,7 @@ const bull = (
   </Box>
 );
 
-export default function PostCard(data_obj) {
+function PostCard(data_obj) {
   //console.log(data_obj);
   
   return (
@@ -47,3 +47,5 @@ export default function PostCard(data_obj) {
 
   );
 }
+
+export default React.memo(PostCard);
