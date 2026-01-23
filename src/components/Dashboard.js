@@ -18,23 +18,6 @@ export default function Dashboard() {
   const crud = new CRUD_firestore();
 
   useEffect(() => {
-   if(loading){
-    getdata();
-   }
-  });
-
-  async function handleLogout() {
-    setError("")
-
-    try {
-      await logout()
-      history.push("/login")
-    } catch {
-      setError("Failed to log out")
-    }
-  }
-
-//create an async function
     const getdata = async () => {
       const tmpArr = [];
       firestore.collection("posts").doc("top_posts").collection("current").get()
@@ -47,10 +30,22 @@ export default function Dashboard() {
           setLoading(false)
          
       });
-        
-  
+    }
 
+   if(loading){
+    getdata();
+   }
+  }, [loading]);
 
+  async function handleLogout() {
+    setError("")
+
+    try {
+      await logout()
+      history.push("/login")
+    } catch {
+      setError("Failed to log out")
+    }
   }
 
 const add_Posts = async () => {
@@ -70,9 +65,9 @@ const add_Posts = async () => {
         <ReactLoading type="spin" color="#0000FF" height={100} width={50} />
        ) : (
         data.map(dataIn => {
-          console.log(dataIn.data);
+          // Optimized: Removed console.log and added key prop
           return (
-            <div>
+            <div key={dataIn.id}>
             <button onClick={add_Posts}>Add Data</button>
             <div className={dataIn.key}><PostCard data={dataIn} /> </div>
             </div>
