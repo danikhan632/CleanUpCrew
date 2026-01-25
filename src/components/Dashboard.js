@@ -15,13 +15,21 @@ export default function Dashboard() {
   const [counter, setCounter] = useState(0);
   const history = useHistory();
   const soething=[];
-  const crud = new CRUD_firestore();
 
   useEffect(() => {
-   if(loading){
+    const getdata = async () => {
+      const tmpArr = [];
+      firestore.collection("posts").doc("top_posts").collection("current").get()
+      .then((querySnapshot) => {
+          querySnapshot.forEach((doc) => {
+            tmpArr.push({"id":doc.id,"data":doc.data()});
+          });
+          setData(tmpArr);
+          setLoading(false)
+      });
+    }
     getdata();
-   }
-  });
+  }, []);
 
   async function handleLogout() {
     setError("")
@@ -34,45 +42,25 @@ export default function Dashboard() {
     }
   }
 
-//create an async function
-    const getdata = async () => {
-      const tmpArr = [];
-      firestore.collection("posts").doc("top_posts").collection("current").get()
-      .then((querySnapshot) => {
-          querySnapshot.forEach((doc) => {
-          //console.log(JSON.stringify(doc.data()));
-          tmpArr.push({"id":doc.id,"data":doc.data()});
-          });
-          setData(tmpArr);
-          setLoading(false)
-         
-      });
-        
-  
+  const add_Posts = async () => {
+    setError("")
 
-
+    try {
+      history.push("/make_post")
+    } catch {
+      setError("Failed to render make_post")
+    }
   }
-
-const add_Posts = async () => {
-  setError("")
-
-  try {
-    history.push("/make_post")
-  } catch {
-    setError("Failed to render make_post")
-  }
-}
 
 
   return (
     <>
-       {loading == true ? (
+       {loading === true ? (
         <ReactLoading type="spin" color="#0000FF" height={100} width={50} />
        ) : (
         data.map(dataIn => {
-          console.log(dataIn.data);
           return (
-            <div>
+            <div key={dataIn.id}>
             <button onClick={add_Posts}>Add Data</button>
             <div className={dataIn.key}><PostCard data={dataIn} /> </div>
             </div>
