@@ -1,27 +1,35 @@
-import React, { useState,useEffect } from "react"
-import { Card, Button, Alert } from "react-bootstrap"
+import React, { useState, useEffect } from "react"
 import { useAuth } from "../contexts/AuthContext"
-import { Link, useHistory } from "react-router-dom"
-import CRUD_firestore from "./CRUD_firestore"
- import ReactLoading from "react-loading";
+import { useHistory } from "react-router-dom"
+import ReactLoading from "react-loading"
 import PostCard from "./PostCard"
-import { functions, firestore} from "../firebase"
+import { firestore } from "../firebase"
 
 export default function Dashboard() {
   const [error, setError] = useState("")
-  const { currentUser, logout } = useAuth()
-  const [loading, setLoading] = useState(true);
-  const [data, setData] = useState([]);
-  const [counter, setCounter] = useState(0);
-  const history = useHistory();
-  const soething=[];
-  const crud = new CRUD_firestore();
+  const { logout } = useAuth()
+  const [loading, setLoading] = useState(true)
+  const [data, setData] = useState([])
+  const history = useHistory()
 
   useEffect(() => {
-   if(loading){
-    getdata();
-   }
-  });
+    const getdata = async () => {
+      const tmpArr = []
+      try {
+        const querySnapshot = await firestore.collection("posts").doc("top_posts").collection("current").get()
+        querySnapshot.forEach((doc) => {
+          tmpArr.push({ "id": doc.id, "data": doc.data() })
+        })
+        setData(tmpArr)
+      } catch (err) {
+        console.error("Error fetching data:", err)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    getdata()
+  }, [])
 
   async function handleLogout() {
     setError("")
@@ -34,51 +42,30 @@ export default function Dashboard() {
     }
   }
 
-//create an async function
-    const getdata = async () => {
-      const tmpArr = [];
-      firestore.collection("posts").doc("top_posts").collection("current").get()
-      .then((querySnapshot) => {
-          querySnapshot.forEach((doc) => {
-          //console.log(JSON.stringify(doc.data()));
-          tmpArr.push({"id":doc.id,"data":doc.data()});
-          });
-          setData(tmpArr);
-          setLoading(false)
-         
-      });
-        
-  
+  const add_Posts = async () => {
+    setError("")
 
-
+    try {
+      history.push("/make_post")
+    } catch {
+      setError("Failed to render make_post")
+    }
   }
-
-const add_Posts = async () => {
-  setError("")
-
-  try {
-    history.push("/make_post")
-  } catch {
-    setError("Failed to render make_post")
-  }
-}
-
 
   return (
     <>
-       {loading == true ? (
+      {loading === true ? (
         <ReactLoading type="spin" color="#0000FF" height={100} width={50} />
-       ) : (
+      ) : (
         data.map(dataIn => {
-          console.log(dataIn.data);
           return (
-            <div>
-            <button onClick={add_Posts}>Add Data</button>
-            <div className={dataIn.key}><PostCard data={dataIn} /> </div>
+            <div key={dataIn.id}>
+              <button onClick={add_Posts}>Add Data</button>
+              <div className={dataIn.key}><PostCard data={dataIn} /> </div>
             </div>
           )
-          })
-       )}
+        })
+      )}
     </>
   )
 }
