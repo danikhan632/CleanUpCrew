@@ -1,0 +1,3 @@
+## 2024-05-23 - useEffect Dependency Trap
+**Learning:** In this codebase, data fetching logic often relies on a `loading` state variable to trigger execution (e.g., `if(loading) getdata()`). When optimizing `useEffect` to prevent re-renders, simply adding `[]` (mount only) breaks this pattern because `setLoading(true)` no longer triggers a re-fetch.
+**Action:** Always check if the effect logic is conditionally gated by a state variable. If so, include that variable in the dependency array (e.g., `[loading]`) to preserve the "fetch on state change" behavior while still preventing unrelated re-renders.
