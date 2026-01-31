@@ -1,24 +1,13 @@
-import React, { useState,useEffect } from "react"
-import Box from '@mui/material/Box';
+import React from "react"
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-import { LazyLoadImage, trackWindowScroll } from 'react-lazy-load-image-component';
-const bull = (
-  <Box
-    component="span"
-    sx={{ display: 'inline-block', mx: '2px', transform: 'scale(0.8)' }}
-  >
-    •
-  </Box>
-);
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
-export default function PostCard(data_obj) {
-  //console.log(data_obj);
-  
+function PostCard(data_obj) {
   return (
     <Card sx={{ minWidth: 275 }}>
       <CardContent>
@@ -47,3 +36,5 @@ export default function PostCard(data_obj) {
 
   );
 }
+
+export default React.memo(PostCard);

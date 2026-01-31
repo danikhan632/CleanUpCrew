@@ -1,9 +1,7 @@
 import React, { useState,useEffect } from "react"
-import { Card, Button, Alert } from "react-bootstrap"
 import { useAuth } from "../contexts/AuthContext"
-import { Link, useHistory } from "react-router-dom"
-import CRUD_firestore from "./CRUD_firestore"
- import ReactLoading from "react-loading";
+import { useHistory } from "react-router-dom"
+import ReactLoading from "react-loading";
 import PostCard from "./PostCard"
 import { functions, firestore} from "../firebase"
 
@@ -12,16 +10,11 @@ export default function Dashboard() {
   const { currentUser, logout } = useAuth()
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState([]);
-  const [counter, setCounter] = useState(0);
   const history = useHistory();
-  const soething=[];
-  const crud = new CRUD_firestore();
 
   useEffect(() => {
-   if(loading){
     getdata();
-   }
-  });
+  }, []);
 
   async function handleLogout() {
     setError("")
@@ -40,17 +33,12 @@ export default function Dashboard() {
       firestore.collection("posts").doc("top_posts").collection("current").get()
       .then((querySnapshot) => {
           querySnapshot.forEach((doc) => {
-          //console.log(JSON.stringify(doc.data()));
           tmpArr.push({"id":doc.id,"data":doc.data()});
           });
           setData(tmpArr);
           setLoading(false)
          
       });
-        
-  
-
-
   }
 
 const add_Posts = async () => {
@@ -70,9 +58,8 @@ const add_Posts = async () => {
         <ReactLoading type="spin" color="#0000FF" height={100} width={50} />
        ) : (
         data.map(dataIn => {
-          console.log(dataIn.data);
           return (
-            <div>
+            <div key={dataIn.id}>
             <button onClick={add_Posts}>Add Data</button>
             <div className={dataIn.key}><PostCard data={dataIn} /> </div>
             </div>
