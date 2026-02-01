@@ -21,7 +21,7 @@ export default function Dashboard() {
    if(loading){
     getdata();
    }
-  });
+  }, [loading]);
 
   async function handleLogout() {
     setError("")
@@ -70,9 +70,8 @@ const add_Posts = async () => {
         <ReactLoading type="spin" color="#0000FF" height={100} width={50} />
        ) : (
         data.map(dataIn => {
-          console.log(dataIn.data);
           return (
-            <div>
+            <div key={dataIn.id}>
             <button onClick={add_Posts}>Add Data</button>
             <div className={dataIn.key}><PostCard data={dataIn} /> </div>
             </div>
